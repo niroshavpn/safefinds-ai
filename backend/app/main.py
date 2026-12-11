@@ -2,12 +2,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import ask
+from app.routers import ask, recalls
 
 app = FastAPI(
     title="SafeFinds AI",
-    description="AI product-safety advisor over CPSC recalls and buyer reviews",
-    version="0.2.0",
+    description="AI product-safety advisor over CPSC recalls",
+    version="0.3.0",
 )
 
 app.add_middleware(
@@ -18,6 +18,7 @@ app.add_middleware(
 )
 
 app.include_router(ask.router)
+app.include_router(recalls.router)
 
 
 @app.get("/health", tags=["system"])
