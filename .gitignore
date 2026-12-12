@@ -16,3 +16,4 @@ node_modules/
 # OS/IDE
 .DS_Store
 .vscode/
+backend/evals/results/
